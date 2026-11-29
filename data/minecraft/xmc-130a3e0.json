@@ -1,0 +1,817 @@
+{
+ "schema": 1,
+ "started": "2026-11-29T05:23:56Z",
+ "observe": 75.0,
+ "targets": [
+  {
+   "target": "xmc-pr7456-130a3e0",
+   "identity": "Xray 26.11.9 (Xray, Penetrates Everything.) Custom (go1.27.4 linux/amd64)",
+   "binary_sha256": "44f158c24922dca74e9c9da51c69383b593aee498dd03a8034ad033007fc0810",
+   "network": "separate network namespace without a default route",
+   "config": {
+    "log": {
+     "loglevel": "warning"
+    },
+    "inbounds": [
+     {
+      "listen": "127.0.0.1",
+      "port": 0,
+      "protocol": "vless",
+      "settings": {
+       "clients": [
+        {
+         "id": "00000000-0000-4000-8000-000000000001"
+        }
+       ],
+       "decryption": "none"
+      },
+      "streamSettings": {
+       "network": "raw",
+       "finalmask": {
+        "tcp": [
+         {
+          "type": "xmc",
+          "settings": {
+           "password": "<random per run>",
+           "profiles": [
+            {
+             "username": "TestUser",
+             "uuid": "00112233-4455-6677-8899-aabbccddeeff",
+             "texturesValue": "dmFsdWU=",
+             "texturesSignature": "c2ln"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "outbounds": [
+     {
+      "protocol": "freedom"
+     }
+    ]
+   },
+   "rounds": [
+    [
+     {
+      "probe": "status",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true} || 0x01 pong 0000000000003039",
+      "response_bytes": 162,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "status-ping-first",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x01 pong 0000000000003039",
+      "response_bytes": 10,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "status-twice",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true} || 0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true}",
+      "response_bytes": 304,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "status-old-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true}",
+      "response_bytes": 152,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "status-silent",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login-silent",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login-future-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"translate\":\"multiplayer.disconnect.incompatible\",\"with\":[\"26.3\"]}",
+      "response_bytes": 70,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-previous-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login-ancient-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"translate\":\"multiplayer.disconnect.outdated_client\",\"with\":[\"26.3\"]}",
+      "response_bytes": 73,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-bad-name",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-long-name",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-twice",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "login-bad-key",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "transfer",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"translate\":\"multiplayer.disconnect.transfers_disabled\"}",
+      "response_bytes": 60,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "intent-unknown",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "packet-unknown",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "length-too-big",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "length-zero",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "bytes-high",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "bytes-tls",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "bytes-http",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "legacy-ping",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "legacy-ping-bare",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "half-open",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     }
+    ],
+    [
+     {
+      "probe": "status",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true} || 0x01 pong 0000000000003039",
+      "response_bytes": 162,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "status-ping-first",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x01 pong 0000000000003039",
+      "response_bytes": 10,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "status-twice",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true} || 0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true}",
+      "response_bytes": 304,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "status-old-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true}",
+      "response_bytes": 152,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "status-silent",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login-silent",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login-future-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"translate\":\"multiplayer.disconnect.incompatible\",\"with\":[\"26.3\"]}",
+      "response_bytes": 70,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-previous-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login-ancient-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"translate\":\"multiplayer.disconnect.outdated_client\",\"with\":[\"26.3\"]}",
+      "response_bytes": 73,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-bad-name",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-long-name",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-twice",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "login-bad-key",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "transfer",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"translate\":\"multiplayer.disconnect.transfers_disabled\"}",
+      "response_bytes": 60,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "intent-unknown",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "packet-unknown",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "length-too-big",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "length-zero",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "bytes-high",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "bytes-tls",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "bytes-http",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "legacy-ping",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "legacy-ping-bare",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "half-open",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     }
+    ],
+    [
+     {
+      "probe": "status",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true} || 0x01 pong 0000000000003039",
+      "response_bytes": 162,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "status-ping-first",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x01 pong 0000000000003039",
+      "response_bytes": 10,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "status-twice",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true} || 0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true}",
+      "response_bytes": 304,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "status-old-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x00 {\"description\":\"A Minecraft Server\",\"players\":{\"max\":20,\"online\":0,\"sample\":[]},\"version\":{\"name\":\"26.3\",\"protocol\":777},\"enforcesSecureChat\":true}",
+      "response_bytes": 152,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "status-silent",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login-silent",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login-future-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"translate\":\"multiplayer.disconnect.incompatible\",\"with\":[\"26.3\"]}",
+      "response_bytes": 70,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-previous-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 59,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "login-ancient-protocol",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"translate\":\"multiplayer.disconnect.outdated_client\",\"with\":[\"26.3\"]}",
+      "response_bytes": 73,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-bad-name",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-long-name",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "login-twice",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "login-bad-key",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1",
+      "response_bytes": 174,
+      "error": null,
+      "total_s": 1
+     },
+     {
+      "probe": "transfer",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "0x00 {\"translate\":\"multiplayer.disconnect.transfers_disabled\"}",
+      "response_bytes": 60,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "intent-unknown",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "packet-unknown",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "length-too-big",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "length-zero",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "bytes-high",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "bytes-tls",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 0,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 0
+     },
+     {
+      "probe": "bytes-http",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "legacy-ping",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "legacy-ping-bare",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     },
+     {
+      "probe": "half-open",
+      "stage": "observe",
+      "close_kind": "fin",
+      "wait_s": 60,
+      "response": "",
+      "response_bytes": 0,
+      "error": null,
+      "total_s": 60
+     }
+    ]
+   ]
+  }
+ ]
+}

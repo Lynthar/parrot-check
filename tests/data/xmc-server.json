@@ -1,0 +1,46 @@
+{
+ "log": {
+  "loglevel": "warning"
+ },
+ "inbounds": [
+  {
+   "listen": "127.0.0.1",
+   "port": 25565,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "raw",
+    "finalmask": {
+     "tcp": [
+      {
+       "type": "xmc",
+       "settings": {
+        "password": "<random per run>",
+        "profiles": [
+         {
+          "username": "TestUser",
+          "uuid": "00112233-4455-6677-8899-aabbccddeeff",
+          "texturesValue": "dmFsdWU=",
+          "texturesSignature": "c2ln"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "outbounds": [
+  {
+   "protocol": "freedom"
+  }
+ ]
+}

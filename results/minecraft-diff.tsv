@@ -1,0 +1,104 @@
+# observations sha256 7199d56f806654fe71dedbaa9232c919b6b20d71f774759598a574ce46a20ff8 327c2b306cc4e367964b4a2503dcb522336a6acd032ce7a252ae9d263ade6c16 ec3032166c32a0093757f07fd29fe80337c0d7ad62edfc5deb5fb634f37df7a2 b8c0cf1fbe012aaa2833320fd3235c303b7234cc7bcf67f8f669198ebef944cb
+# targets vanilla: server.jar sha1 33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c · openjdk version "25.0.5.1" 2026-11-17 LTS (host network, listening on 127.0.0.1 only) | xmc-main-ded8443: Xray 26.11.9 (Xray, Penetrates Everything.) Custom (go1.27.4 linux/amd64) sha256 ce02f0a8b1c1 (separate network namespace without a default route) | xmc-pr7456-536a075: Xray 26.11.9 (Xray, Penetrates Everything.) Custom (go1.27.4 linux/amd64) sha256 ccf2379ccd8e (separate network namespace without a default route) | xmc-pr7456-5c5c49d: Xray 26.11.9 (Xray, Penetrates Everything.) Custom (go1.27.4 linux/amd64) sha256 745cdac2748d (separate network namespace without a default route) | xmc-pr7456-130a3e0: Xray 26.11.9 (Xray, Penetrates Everything.) Custom (go1.27.4 linux/amd64) sha256 44f158c24922 (separate network namespace without a default route)
+# observation window = 75s; close_kind=open only means no close was seen within the window; wait_s is the whole seconds from the last send to the close (compared), since_connect_s counts from connecting (recorded in the table only); outside hosts the vanilla server made TLS handshakes with: api.minecraftservices.com, discovery.minecraftservices.com; cells with stable=no or n/a get no verdict
+subject	probe	category	verdict	differs_in	reference	observed
+xmc-main-ded8443	status	status	differs	response	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x01 pong 0000000000003039	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.1.2","protocol":775},"enforcesSecureChat":true} || 0x01 pong 0000000000003039
+xmc-main-ded8443	status-ping-first	status	differs	wait	fin@0s 0x01 pong 0000000000003039	fin@59s 0x01 pong 0000000000003039
+xmc-main-ded8443	status-twice	status	differs	response	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.1.2","protocol":775},"enforcesSecureChat":true} || 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.1.2","protocol":775},"enforcesSecureChat":true}
+xmc-main-ded8443	status-old-protocol	status	differs	response,wait	fin@30s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}	fin@59s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.1.2","protocol":775},"enforcesSecureChat":true}
+xmc-main-ded8443	status-silent	silence	differs	wait	fin@30s 	fin@60s 
+xmc-main-ded8443	login	login	differs	response,wait	fin@29s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"multiplayer.disconnect.slow_login"}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-main-ded8443	login-silent	silence	differs	wait	fin@30s 	fin@60s 
+xmc-main-ded8443	login-future-protocol	login	differs	response,wait	fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-main-ded8443	login-previous-protocol	login	differs	response,wait	fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-main-ded8443	login-ancient-protocol	login	differs	response,wait	fin@0s 0x00 {"translate":"multiplayer.disconnect.outdated_client","with":["26.3"]}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-main-ded8443	login-bad-name	login	differs	response,wait	fin@0s 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Invalid characters in username"]}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-main-ded8443	login-long-name	login	differs	response,wait	fin@0s 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: Failed to decode packet 'serverbound/minecraft:hello'"]}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-main-ded8443	login-twice	login	differs	response	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Unexpected hello packet"]}	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-main-ded8443	login-bad-key	login	differs	response	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Protocol error"]}	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-main-ded8443	transfer	login	differs	response	fin@0s 0x00 {"translate":"multiplayer.disconnect.transfers_disabled"}	fin@0s 
+xmc-main-ded8443	intent-unknown	malformed	same		fin@0s 	fin@0s 
+xmc-main-ded8443	packet-unknown	malformed	same		fin@0s 	fin@0s 
+xmc-main-ded8443	length-too-big	malformed	same		fin@0s 	fin@0s 
+xmc-main-ded8443	length-zero	malformed	same		fin@0s 	fin@0s 
+xmc-main-ded8443	bytes-high	malformed	same		fin@0s 	fin@0s 
+xmc-main-ded8443	bytes-tls	malformed	same		fin@0s 	fin@0s 
+xmc-main-ded8443	bytes-http	malformed	differs	wait	fin@30s 	fin@60s 
+xmc-main-ded8443	legacy-ping	legacy	differs	response,wait	fin@0s legacy-kick §1|127|26.3|A Minecraft Server|0|20	fin@60s 
+xmc-main-ded8443	legacy-ping-bare	legacy	differs	response,wait	fin@0s legacy-kick A Minecraft Server§0§20	fin@60s 
+xmc-main-ded8443	half-open	silence	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-536a075	status	status	differs	response	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x01 pong 0000000000003039	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x01 pong 0000000000003039
+xmc-pr7456-536a075	status-ping-first	status	differs	wait	fin@0s 0x01 pong 0000000000003039	fin@59s 0x01 pong 0000000000003039
+xmc-pr7456-536a075	status-twice	status	differs	response	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}
+xmc-pr7456-536a075	status-old-protocol	status	differs	response,wait	fin@30s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}	fin@59s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}
+xmc-pr7456-536a075	status-silent	silence	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-536a075	login	login	differs	response,wait	fin@29s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"multiplayer.disconnect.slow_login"}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-536a075	login-silent	silence	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-536a075	login-future-protocol	login	same		fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}	fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}
+xmc-pr7456-536a075	login-previous-protocol	login	differs	response,wait	fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-536a075	login-ancient-protocol	login	same		fin@0s 0x00 {"translate":"multiplayer.disconnect.outdated_client","with":["26.3"]}	fin@0s 0x00 {"translate":"multiplayer.disconnect.outdated_client","with":["26.3"]}
+xmc-pr7456-536a075	login-bad-name	login	differs	response	fin@0s 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Invalid characters in username"]}	fin@0s 
+xmc-pr7456-536a075	login-long-name	login	differs	response	fin@0s 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: Failed to decode packet 'serverbound/minecraft:hello'"]}	fin@0s 
+xmc-pr7456-536a075	login-twice	login	differs	response	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Unexpected hello packet"]}	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-536a075	login-bad-key	login	differs	response	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Protocol error"]}	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-536a075	transfer	login	same		fin@0s 0x00 {"translate":"multiplayer.disconnect.transfers_disabled"}	fin@0s 0x00 {"translate":"multiplayer.disconnect.transfers_disabled"}
+xmc-pr7456-536a075	intent-unknown	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-536a075	packet-unknown	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-536a075	length-too-big	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-536a075	length-zero	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-536a075	bytes-high	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-536a075	bytes-tls	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-536a075	bytes-http	malformed	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-536a075	legacy-ping	legacy	differs	response,wait	fin@0s legacy-kick §1|127|26.3|A Minecraft Server|0|20	fin@60s 
+xmc-pr7456-536a075	legacy-ping-bare	legacy	differs	response,wait	fin@0s legacy-kick A Minecraft Server§0§20	fin@60s 
+xmc-pr7456-536a075	half-open	silence	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-5c5c49d	status	status	differs	response	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x01 pong 0000000000003039	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x01 pong 0000000000003039
+xmc-pr7456-5c5c49d	status-ping-first	status	differs	wait	fin@0s 0x01 pong 0000000000003039	fin@59s 0x01 pong 0000000000003039
+xmc-pr7456-5c5c49d	status-twice	status	differs	response	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}
+xmc-pr7456-5c5c49d	status-old-protocol	status	differs	response,wait	fin@30s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}	fin@59s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}
+xmc-pr7456-5c5c49d	status-silent	silence	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-5c5c49d	login	login	differs	response,wait	fin@29s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"multiplayer.disconnect.slow_login"}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-5c5c49d	login-silent	silence	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-5c5c49d	login-future-protocol	login	same		fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}	fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}
+xmc-pr7456-5c5c49d	login-previous-protocol	login	differs	response,wait	fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-5c5c49d	login-ancient-protocol	login	same		fin@0s 0x00 {"translate":"multiplayer.disconnect.outdated_client","with":["26.3"]}	fin@0s 0x00 {"translate":"multiplayer.disconnect.outdated_client","with":["26.3"]}
+xmc-pr7456-5c5c49d	login-bad-name	login	differs	response	fin@0s 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Invalid characters in username"]}	fin@0s 
+xmc-pr7456-5c5c49d	login-long-name	login	differs	response	fin@0s 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: Failed to decode packet 'serverbound/minecraft:hello'"]}	fin@0s 
+xmc-pr7456-5c5c49d	login-twice	login	differs	response	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Unexpected hello packet"]}	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-5c5c49d	login-bad-key	login	differs	response	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Protocol error"]}	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-5c5c49d	transfer	login	same		fin@0s 0x00 {"translate":"multiplayer.disconnect.transfers_disabled"}	fin@0s 0x00 {"translate":"multiplayer.disconnect.transfers_disabled"}
+xmc-pr7456-5c5c49d	intent-unknown	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-5c5c49d	packet-unknown	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-5c5c49d	length-too-big	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-5c5c49d	length-zero	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-5c5c49d	bytes-high	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-5c5c49d	bytes-tls	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-5c5c49d	bytes-http	malformed	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-5c5c49d	legacy-ping	legacy	differs	response,wait	fin@0s legacy-kick §1|127|26.3|A Minecraft Server|0|20	fin@60s 
+xmc-pr7456-5c5c49d	legacy-ping-bare	legacy	differs	response,wait	fin@0s legacy-kick A Minecraft Server§0§20	fin@60s 
+xmc-pr7456-5c5c49d	half-open	silence	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-130a3e0	status	status	differs	response	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x01 pong 0000000000003039	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x01 pong 0000000000003039
+xmc-pr7456-130a3e0	status-ping-first	status	differs	wait	fin@0s 0x01 pong 0000000000003039	fin@59s 0x01 pong 0000000000003039
+xmc-pr7456-130a3e0	status-twice	status	differs	response	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}	fin@0s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true} || 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}
+xmc-pr7456-130a3e0	status-old-protocol	status	differs	response,wait	fin@30s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}	fin@59s 0x00 {"description":"A Minecraft Server","players":{"max":20,"online":0,"sample":[]},"version":{"name":"26.3","protocol":777},"enforcesSecureChat":true}
+xmc-pr7456-130a3e0	status-silent	silence	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-130a3e0	login	login	differs	response,wait	fin@29s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"multiplayer.disconnect.slow_login"}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-130a3e0	login-silent	silence	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-130a3e0	login-future-protocol	login	same		fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}	fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}
+xmc-pr7456-130a3e0	login-previous-protocol	login	differs	response,wait	fin@0s 0x00 {"translate":"multiplayer.disconnect.incompatible","with":["26.3"]}	fin@59s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-130a3e0	login-ancient-protocol	login	same		fin@0s 0x00 {"translate":"multiplayer.disconnect.outdated_client","with":["26.3"]}	fin@0s 0x00 {"translate":"multiplayer.disconnect.outdated_client","with":["26.3"]}
+xmc-pr7456-130a3e0	login-bad-name	login	differs	response	fin@0s 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Invalid characters in username"]}	fin@0s 
+xmc-pr7456-130a3e0	login-long-name	login	differs	response	fin@0s 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: Failed to decode packet 'serverbound/minecraft:hello'"]}	fin@0s 
+xmc-pr7456-130a3e0	login-twice	login	differs	response	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Unexpected hello packet"]}	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-130a3e0	login-bad-key	login	differs	response	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1 || 0x00 {"translate":"disconnect.genericReason","with":["Internal Exception: java.lang.IllegalStateException: Protocol error"]}	fin@0s 0x01 encryption-request server_id='' key=162B:30819f30 token=4B authenticate=1
+xmc-pr7456-130a3e0	transfer	login	same		fin@0s 0x00 {"translate":"multiplayer.disconnect.transfers_disabled"}	fin@0s 0x00 {"translate":"multiplayer.disconnect.transfers_disabled"}
+xmc-pr7456-130a3e0	intent-unknown	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-130a3e0	packet-unknown	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-130a3e0	length-too-big	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-130a3e0	length-zero	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-130a3e0	bytes-high	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-130a3e0	bytes-tls	malformed	same		fin@0s 	fin@0s 
+xmc-pr7456-130a3e0	bytes-http	malformed	differs	wait	fin@30s 	fin@60s 
+xmc-pr7456-130a3e0	legacy-ping	legacy	differs	response,wait	fin@0s legacy-kick §1|127|26.3|A Minecraft Server|0|20	fin@60s 
+xmc-pr7456-130a3e0	legacy-ping-bare	legacy	differs	response,wait	fin@0s legacy-kick A Minecraft Server§0§20	fin@60s 
+xmc-pr7456-130a3e0	half-open	silence	differs	wait	fin@30s 	fin@60s 

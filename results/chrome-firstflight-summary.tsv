@@ -1,0 +1,45 @@
+# samples session sha256 18d96764f5d7ba30cda786a21f5cc8c7fe0c898e687b0ba3d28126acc90b3896 · 30 per arm, one fresh process per first connection, 0 relaunches · collected 2026-11-28T15:48:29Z–2026-11-28T16:28:40Z
+# clients Google Chrome for Testing 133.0.6943.141 sha256 c86d97c2ca74 | Google Chrome for Testing 153.0.8010.12 sha256 8c599d43aec5 | Google Chrome for Testing 153.0.8010.12 sha256 ded93a9c9a53 | Google Chrome for Testing 155.0.8059.84 sha256 b866a2964538 | Google Chrome for Testing 158.0.8127.88 sha256 1ce7865c612b | Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64) sha256 cc4b84d30695 | Xray 26.11.9 (Xray, Penetrates Everything.) Custom (go1.27.4 linux/amd64) sha256 ce02f0a8b1c1 | Xray 26.3.27 (Xray, Penetrates Everything.) d2758a0 (go1.26.1 linux/amd64) sha256 8255dd939c34 | curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10 sha256 1ccbd3dae948
+# compare base=158 same=main-ded8443:155,v26.10.31:133,v26.3.27:133
+# verdicts: same/differs is a direct comparison when both sides are constant across these samples; the other four come from an exact permutation test (column p) with threshold 0.01 divided by the number of varying fields; verdicts with a p value hold for this batch only, and the samples come from one host on one date; fields with scope=request depend on the kind of request, are comparable only when both sides send the same kind, and are left out of the summary table.
+kind	subject	reference	n_subject	n_reference	fields	same	differs	ref-fixed	mimic-fixed	dist-differs	undetected
+negative-control	chromium-158/headful[even runs]	chromium-158/headful[odd runs]	15	15	17	17	0	0	0	0	0
+negative-control	chromium-133/headful[even runs]	chromium-133/headful[odd runs]	15	15	17	16	0	0	0	0	1
+negative-control	chromium-155/headful[even runs]	chromium-155/headful[odd runs]	15	15	17	17	0	0	0	0	0
+positive-control	curl	chromium-158/headful	30	30	17	11	6	0	0	0	0
+reference	chromium-133/headful	chromium-158/headful	30	30	17	15	1	1	0	0	0
+reference	chromium-153/headful	chromium-158/headful	30	30	17	17	0	0	0	0	0
+reference	chromium-155/headful	chromium-158/headful	30	30	17	17	0	0	0	0	0
+reference	chromium-153/headless-new	chromium-158/headful	30	30	17	17	0	0	0	0	0
+reference	chromium-153/headless-shell	chromium-158/headful	30	30	17	17	0	0	0	0	0
+reference	chromium-153/playwright	chromium-158/headful	30	30	17	17	0	0	0	0	0
+mimic	xray-v26.3.27/reality-tcp/chrome	chromium-158/headful	30	30	17	13	4	0	0	0	0
+mimic	xray-v26.3.27/reality-xhttp/chrome	chromium-158/headful	30	30	17	13	4	0	0	0	0
+mimic	xray-v26.3.27/tls-tcp/chrome	chromium-158/headful	30	30	18	5	12	1	0	0	0
+mimic	xray-v26.3.27/tls-xhttp/chrome	chromium-158/headful	30	30	17	13	4	0	0	0	0
+mimic	xray-v26.3.27/tls-tcp/unset	chromium-158/headful	30	30	18	5	12	1	0	0	0
+mimic	xray-v26.10.31/reality-tcp/chrome	chromium-158/headful	30	30	17	13	4	0	0	0	0
+mimic	xray-v26.10.31/reality-xhttp/chrome	chromium-158/headful	30	30	17	13	4	0	0	0	0
+mimic	xray-v26.10.31/tls-tcp/chrome	chromium-158/headful	30	30	18	5	12	1	0	0	0
+mimic	xray-v26.10.31/tls-xhttp/chrome	chromium-158/headful	30	30	17	13	4	0	0	0	0
+mimic	xray-v26.10.31/tls-tcp/unset	chromium-158/headful	30	30	18	5	12	1	0	0	0
+mimic	xray-main-ded8443/reality-tcp/chrome	chromium-158/headful	30	30	17	13	4	0	0	0	0
+mimic	xray-main-ded8443/reality-xhttp/chrome	chromium-158/headful	30	30	17	13	4	0	0	0	0
+mimic	xray-main-ded8443/tls-tcp/chrome	chromium-158/headful	30	30	18	5	12	1	0	0	0
+mimic	xray-main-ded8443/tls-xhttp/chrome	chromium-158/headful	30	30	17	13	4	0	0	0	0
+mimic	xray-main-ded8443/tls-tcp/unset	chromium-158/headful	30	30	18	5	12	1	0	0	0
+mimic-same-version	xray-v26.3.27/reality-tcp/chrome	chromium-133/headful	30	30	17	12	4	0	1	0	0
+mimic-same-version	xray-v26.3.27/reality-xhttp/chrome	chromium-133/headful	30	30	17	12	4	0	1	0	0
+mimic-same-version	xray-v26.3.27/tls-tcp/chrome	chromium-133/headful	30	30	18	5	11	1	1	0	0
+mimic-same-version	xray-v26.3.27/tls-xhttp/chrome	chromium-133/headful	30	30	17	12	4	0	1	0	0
+mimic-same-version	xray-v26.3.27/tls-tcp/unset	chromium-133/headful	30	30	18	5	11	1	1	0	0
+mimic-same-version	xray-v26.10.31/reality-tcp/chrome	chromium-133/headful	30	30	17	12	4	0	1	0	0
+mimic-same-version	xray-v26.10.31/reality-xhttp/chrome	chromium-133/headful	30	30	17	12	4	0	1	0	0
+mimic-same-version	xray-v26.10.31/tls-tcp/chrome	chromium-133/headful	30	30	18	5	11	1	1	0	0
+mimic-same-version	xray-v26.10.31/tls-xhttp/chrome	chromium-133/headful	30	30	17	12	4	0	1	0	0
+mimic-same-version	xray-v26.10.31/tls-tcp/unset	chromium-133/headful	30	30	18	5	11	1	1	0	0
+mimic-same-version	xray-main-ded8443/reality-tcp/chrome	chromium-155/headful	30	30	17	13	4	0	0	0	0
+mimic-same-version	xray-main-ded8443/reality-xhttp/chrome	chromium-155/headful	30	30	17	13	4	0	0	0	0
+mimic-same-version	xray-main-ded8443/tls-tcp/chrome	chromium-155/headful	30	30	18	5	12	1	0	0	0
+mimic-same-version	xray-main-ded8443/tls-xhttp/chrome	chromium-155/headful	30	30	17	13	4	0	0	0	0
+mimic-same-version	xray-main-ded8443/tls-tcp/unset	chromium-155/headful	30	30	18	5	12	1	0	0	0
